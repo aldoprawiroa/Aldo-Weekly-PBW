@@ -13,5 +13,6 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         Berita::factory(5)->create();
+        $this->call(MahasiswaSeeder::class);
     }
 }

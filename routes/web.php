@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\BeritaController;
+use App\Http\Controllers\MahasiswaController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -30,6 +31,14 @@ Route::get('/contact', function () {
         'title' => 'Contact',
     ]);
 });
+
+Route::get('/mahasiswa', [MahasiswaController::class, 'index'])->name('mahasiswa.index');
+
+// Route::get('/mahasiswa', function () {
+//     return view('mahasiswa', [
+//         'title' => 'Mahasiswa',
+//     ]);
+// });
 
 Route::get('/berita', [BeritaController::class, 'tampildata'])->name('berita.index');
 
