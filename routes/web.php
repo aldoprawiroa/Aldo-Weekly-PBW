@@ -33,6 +33,8 @@ Route::get('/contact', function () {
 });
 
 Route::get('/mahasiswa', [MahasiswaController::class, 'index'])->name('mahasiswa.index');
+Route::get('/tambahmahasiswa', [MahasiswaController::class, 'tambahmahasiswa'])->name('mahasiswa.tambahmahasiswa');
+Route::post('/insertmahasiswa', [MahasiswaController::class, 'insertmahasiswa'])->name('mahasiswa.insertmahasiswa');
 
 // Route::get('/mahasiswa', function () {
 //     return view('mahasiswa', [

@@ -3,8 +3,10 @@
 <h1>Mahasiswa</h1>
 <h3>Data Mahasiswa</h3>
 
-<button type="button" class="btn btn-success">Tambah +</button>
-
+<a href="{{ route('mahasiswa.tambahmahasiswa') }}" class="btn btn-success">Tambah +</a>
+@if (session('success'))
+<div class="alert alert-success">{{ session('success') }}</div>
+@endif
 <table class="table">
     <thead>
         <tr>

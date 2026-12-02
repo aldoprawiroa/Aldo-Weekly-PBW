@@ -1,22 +1,43 @@
-<nav class="navbar md:navbar-expand bg-danger fg-2">
-    <div class="container-fluid">
-        <a class="navbar-brand" href="#">Left Drawer</a>
-        <button class="btn-icon navbar-toggler" type="button" data-bs-toggle="drawer" data-bs-target="#navbarLeftDrawer"
-            aria-controls="navbarLeftDrawer" aria-expanded="false" aria-label="Toggle navigation">
+<nav class="navbar navbar-dark bg-danger shadow-sm">
+    <div class="container-fluid px-3 px-lg-4">
+        <a class="navbar-brand fw-semibold" href="{{ url('/home') }}">PBW ALDWEEKLY TIA</a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#navbarLeftDrawer"
+            aria-controls="navbarLeftDrawer" aria-expanded="false" aria-label="Buka navigasi">
             <span class="navbar-toggler-icon" aria-hidden="true"></span>
         </button>
-        <dialog class="drawer drawer-start" tabindex="-1" id="navbarLeftDrawer" aria-labelledby="navbarLeftDrawerLabel">
-            <div class="drawer-header">
-                <h5 class="drawer-title" id="navbarLeftDrawerLabel">Menu</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close"></button>
+
+        <div class="offcanvas offcanvas-start" tabindex="-1" id="navbarLeftDrawer"
+            aria-labelledby="navbarLeftDrawerLabel">
+            <div class="offcanvas-header bg-danger text-white">
+                <h5 class="offcanvas-title" id="navbarLeftDrawerLabel">Menu Navigasi</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"
+                    aria-label="Tutup navigasi"></button>
             </div>
-            <div class="drawer-body">
-                <ul class="navbar-nav me-auto mb-2 md:mb-0">
-                    <li class="nav-item"><a class="nav-link active" aria-current="page" href="#">Home</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#">Link</a></li>
-                    <li class="nav-item"><a class="nav-link disabled" aria-disabled="true">Disabled</a></li>
+            <div class="offcanvas-body">
+                <ul class="navbar-nav gap-1">
+                    <li class="nav-item">
+                        <a class="nav-link {{ request()->is('home') ? 'active fw-semibold' : '' }}"
+                            href="{{ url('/home') }}">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {{ request()->is('profile') ? 'active fw-semibold' : '' }}"
+                            href="{{ url('/profile') }}">Profile</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {{ request()->routeIs('mahasiswa.*') ? 'active fw-semibold' : '' }}"
+                            href="{{ route('mahasiswa.index') }}">Mahasiswa</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {{ request()->routeIs('berita.*') ? 'active fw-semibold' : '' }}"
+                            href="{{ route('berita.index') }}">Berita</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {{ request()->is('contact') ? 'active fw-semibold' : '' }}"
+                            href="{{ url('/contact') }}">Contact</a>
+                    </li>
                 </ul>
             </div>
-        </dialog>
+        </div>
     </div>
 </nav>
