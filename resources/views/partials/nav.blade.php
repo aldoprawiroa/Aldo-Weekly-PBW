@@ -21,6 +21,23 @@
                         <a class="nav-link {{($title === 'Contact') ? 'active' : ''}}" href="/contact">Contact</a>
                     </li>
                 </ul>
+                <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+                    @auth
+                        <li class="nav-item">
+                            <a class="nav-link" href="{{ route('mahasiswa.index') }}">Backend</a>
+                        </li>
+                        <li class="nav-item">
+                            <form method="POST" action="{{ route('logout') }}" class="d-inline">
+                                @csrf
+                                <button type="submit" class="btn btn-outline-light btn-sm">Logout</button>
+                            </form>
+                        </li>
+                    @else
+                        <li class="nav-item">
+                            <a class="nav-link {{ ($title === 'Login') ? 'active' : '' }}" href="{{ route('login') }}">Login</a>
+                        </li>
+                    @endauth
+                </ul>
             </div>
         </div>
     </nav>

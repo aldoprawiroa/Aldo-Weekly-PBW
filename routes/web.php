@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BeritaController;
 use App\Http\Controllers\MahasiswaController;
 use Illuminate\Support\Facades\Route;
@@ -32,17 +33,26 @@ Route::get('/contact', function () {
     ]);
 });
 
-Route::get('/mahasiswa', [MahasiswaController::class, 'index'])->name('mahasiswa.index');
-Route::get('/tambahmahasiswa', [MahasiswaController::class, 'tambahmahasiswa'])->name('mahasiswa.tambahmahasiswa');
-Route::post('/insertmahasiswa', [MahasiswaController::class, 'insertmahasiswa'])->name('mahasiswa.insertmahasiswa');
+Route::middleware('guest')->group(function (): void {
+    Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login');
+    Route::post('/login', [AuthController::class, 'login'])->name('login.attempt');
+});
 
-Route::get('/tampildata/{id}', [MahasiswaController::class, 'getmahasiswa'])->name('mahasiswa.tampildata');
+Route::middleware('backend')->group(function (): void {
+    Route::get('/mahasiswa', [MahasiswaController::class, 'index'])->name('mahasiswa.index');
+    Route::get('/tambahmahasiswa', [MahasiswaController::class, 'tambahmahasiswa'])->name('mahasiswa.tambahmahasiswa');
+    Route::post('/insertmahasiswa', [MahasiswaController::class, 'insertmahasiswa'])->name('mahasiswa.insertmahasiswa');
 
-Route::post('/editmahasiswa/{id}', [MahasiswaController::class, 'editmahasiswa'])
-    ->name('mahasiswa.editmahasiswa');
-Route::delete('/deletedata/{id}', [MahasiswaController::class, 'deletemahasiswa'])
-    ->name('mahasiswa.deletemahasiswa');
-    
+    Route::get('/tampildata/{id}', [MahasiswaController::class, 'getmahasiswa'])->name('mahasiswa.tampildata');
+
+    Route::post('/editmahasiswa/{id}', [MahasiswaController::class, 'editmahasiswa'])
+        ->name('mahasiswa.editmahasiswa');
+    Route::delete('/deletedata/{id}', [MahasiswaController::class, 'deletemahasiswa'])
+        ->name('mahasiswa.deletemahasiswa');
+
+    Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+});
+
 // Route::get('/mahasiswa', function () {
 //     return view('mahasiswa', [
 //         'title' => 'Mahasiswa',
